@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0A2760">
-<meta name="description" content="A one-of-a-kind song made from your story. Tell us about someone you love and give them a song with their name in it.">
-<title>Canciones Infinitas — Custom songs made from your story</title>
+<meta name="description" content="Una canción única hecha con tu historia. Cuéntanos sobre alguien a quien quieres y regálale una canción con su nombre.">
+<title>Canciones Infinitas — Canciones personalizadas hechas con tu historia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Caveat:wght@700&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -30,25 +30,36 @@
   <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8.500" y="8.500" width="12" height="12" rx="2.500"/><path d="M5.500 15.500h-.500a1.500 1.500 0 0 1-1.500-1.500V5A1.500 1.500 0 0 1 5 3.500h9A1.500 1.500 0 0 1 15.500 5v.500"/></symbol>
   <symbol id="i-group" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20a6.500 6.500 0 0 1 13 0M16 4.800a3.500 3.500 0 0 1 0 6.400M18.500 14.300a6.500 6.500 0 0 1 3 5.700"/></symbol>
   <symbol id="i-biz" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.500 10.500 5 4.500h14l1.500 6M4.500 10.500V20h15v-9.500M3.500 10.500a3 3 0 0 0 5.670 0 3 3 0 0 0 5.660 0 3 3 0 0 0 5.670 0M10 20v-5h4v5"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
 </svg>
 
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main" data-i18n="skip">Ir al contenido</a>
 
 <header class="nav" id="top">
   <div class="nav-pill">
-    <a class="logo" href="#top" aria-label="Home">
+    <a class="logo" href="#top" aria-label="Inicio" data-i18n-aria="nav.home">
       <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-note"/></svg></span>
       <span data-brand>Canciones Infinitas</span>
     </a>
-    <nav class="nav-links" id="navLinks" aria-label="Sections">
-      <a href="#listen">Listen</a>
-      <a href="#occasions">Occasions</a>
-      <a href="#how">How it works</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#faq">Questions</a>
+    <nav class="nav-links" id="navLinks" aria-label="Secciones" data-i18n-aria="nav.sections">
+      <a href="#listen" data-i18n="nav.listen">Escuchar</a>
+      <a href="#occasions" data-i18n="nav.occasions">Ocasiones</a>
+      <a href="#how" data-i18n="nav.how">Cómo funciona</a>
+      <a href="#pricing" data-i18n="nav.pricing">Precios</a>
+      <a href="#faq" data-i18n="nav.faq">Preguntas</a>
+      <button class="btn btn-sm nav-mobile-cta" type="button" data-order data-i18n="nav.cta">Crear canción</button>
     </nav>
-    <button class="btn btn-sm nav-cta" type="button" data-order>Make a song</button>
-    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Menu"><span></span><span></span></button>
+    <div class="lang-switch" id="langSwitch">
+      <button class="lang-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" aria-label="Idioma de la página" data-i18n-aria="nav.langLabel">
+        <svg aria-hidden="true"><use href="#i-globe"/></svg>
+        <span id="langCode">ES</span>
+        <svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg>
+      </button>
+      <ul class="lang-menu" id="langMenu" role="menu" hidden></ul>
+    </div>
+    <button class="btn btn-sm nav-cta" type="button" data-order data-i18n="nav.cta">Crear canción</button>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Menú" data-i18n-aria="nav.menu"><span></span><span></span></button>
   </div>
 </header>
 
@@ -67,33 +78,33 @@
   </div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="tag-sticker"><svg aria-hidden="true"><use href="#i-star"/></svg> Custom songs for the people you love</p>
-      <h1>Some things are better <span class="hl">said in a song.</span></h1>
-      <p class="lede">Tell us about them: the name, the memories, the inside jokes. We turn it into an original song they can keep and play again and again.</p>
+      <p class="tag-sticker"><svg aria-hidden="true"><use href="#i-star"/></svg> <span data-i18n="hero.tag">Canciones a medida para quienes más quieres</span></p>
+      <h1 data-i18n-html="hero.h1">Hay cosas que suenan mejor <span class="hl">en una canción.</span></h1>
+      <p class="lede" data-i18n="hero.lede">Cuéntanos sobre esa persona: su nombre, los recuerdos, las bromas internas. Lo convertimos en una canción original que podrá guardar y escuchar una y otra vez.</p>
       <div class="actions">
-        <button class="btn btn-lg" type="button" data-order>Make their song <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-        <button class="btn btn-lg btn-ghost" type="button" data-toggle-play><svg class="fill" aria-hidden="true"><use href="#i-play" data-play-icon/></svg> <span data-play-word>Hear a sample</span></button>
+        <button class="btn btn-lg" type="button" data-order><span data-i18n="hero.cta">Crear su canción</span> <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <button class="btn btn-lg btn-ghost" type="button" data-toggle-play><svg class="fill" aria-hidden="true"><use href="#i-play" data-play-icon/></svg> <span data-play-word>Escuchar muestra</span></button>
       </div>
       <ul class="perks">
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg> Written from your story</li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg> Sung in the language you choose</li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg> No musical skills needed</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg> <span data-i18n="hero.p1">Escrita con tu historia</span></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg> <span data-i18n="hero.p2">Cantada en el idioma que elijas</span></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg> <span data-i18n="hero.p3">Sin conocimientos musicales</span></li>
       </ul>
     </div>
 
     <div class="hero-art">
-      <p class="scribble" aria-hidden="true">for all the things<br>I never found<br>the words to say</p>
-      <div class="art-frame"><img src="media/img/hero.webp" width="864" height="1152" alt="Cut-paper illustration of a smiling person in headphones hugging a gift while music notes fly around."></div>
+      <p class="scribble" aria-hidden="true" data-i18n-html="hero.scribble">para todo lo que<br>nunca encontré<br>palabras para decir</p>
+      <div class="art-frame"><img src="media/img/hero.webp" width="864" height="1152" alt="Ilustración en papel recortado de una persona sonriente con auriculares abrazando un regalo mientras vuelan notas musicales." data-i18n-alt="hero.alt"></div>
       <div class="seal" aria-hidden="true">
         <svg viewBox="0 0 120 120"><defs><path id="sealPath" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs>
-          <text><textPath href="#sealPath" textLength="270">MADE FROM YOUR STORY ✦ MADE FROM YOUR STORY ✦</textPath></text></svg>
+          <text><textPath href="#sealPath" textLength="270" data-i18n="hero.seal">HECHA CON TU HISTORIA ✦ HECHA CON TU HISTORIA ✦</textPath></text></svg>
         <span><svg viewBox="0 0 24 24"><use href="#i-note"/></svg></span>
       </div>
       <div class="mini" id="mini">
-        <button class="round" type="button" data-toggle-play aria-label="Play or pause the sample song"><svg class="fill" aria-hidden="true"><use href="#i-play" data-play-icon/></svg></button>
+        <button class="round" type="button" data-toggle-play aria-label="Reproducir o pausar la canción de muestra" data-i18n-aria="hero.playAria"><svg class="fill" aria-hidden="true"><use href="#i-play" data-play-icon/></svg></button>
         <div class="mini-meta">
-          <b data-now-title>Happy Birthday, Sofia</b>
-          <span data-now-tag>Birthday · Dance pop</span>
+          <b data-now-title>Feliz cumpleaños, Sofía</b>
+          <span data-now-tag>Cumpleaños · Pop latino</span>
           <div class="mini-bars" id="miniBars" aria-hidden="true"></div>
         </div>
         <span class="mini-time" data-now-time>0:00</span>
@@ -102,47 +113,45 @@
   </div>
 </section>
 
-<div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker">
-  <span>Birthdays</span><span>Anniversaries</span><span>Weddings</span><span>Mother’s Day</span><span>Father’s Day</span><span>Graduations</span><span>New babies</span><span>Proposals</span><span>Retirements</span><span>Thank-yous</span><span>Just because</span>
-</div></div>
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
 
 <!-- ============================================================ LISTEN (light) -->
 <section class="band band-cream band-flat" id="listen">
   <div class="wrap">
     <header class="head rise">
-      <p class="eyebrow">Listen first</p>
-      <h2>Press play. Hear what a story <em>sounds like.</em></h2>
-      <p>Six sample songs, each written from a few lines about one person. Switch any of them to Spanish.</p>
+      <p class="eyebrow" data-i18n="listen.eyebrow">Escucha primero</p>
+      <h2 data-i18n-html="listen.h2">Dale al play. Escucha cómo <em>suena una historia.</em></h2>
+      <p data-i18n="listen.sub">Seis canciones de muestra, cada una escrita a partir de unas líneas sobre una persona. Escúchalas en español o en inglés.</p>
     </header>
 
     <div class="player rise">
-      <ol class="tracks" id="tracks" aria-label="Sample songs"></ol>
+      <ol class="tracks" id="tracks" aria-label="Canciones de muestra" data-i18n-aria="listen.tracksAria"></ol>
 
       <div class="deck" id="deck">
         <div class="deck-top">
           <img id="deckArt" src="media/img/birthday.webp" width="1100" height="825" alt="">
           <div class="deck-meta">
-            <p class="chip" data-now-tag>Birthday · Dance pop</p>
-            <h3 data-now-title>Happy Birthday, Sofia</h3>
-            <div class="lang" role="group" aria-label="Language of the sample">
-              <button type="button" data-lang="en" aria-pressed="true">English</button>
-              <button type="button" data-lang="es" aria-pressed="false">Español</button>
+            <p class="chip" data-now-tag>Cumpleaños · Pop latino</p>
+            <h3 data-now-title>Feliz cumpleaños, Sofía</h3>
+            <div class="lang" role="group" aria-label="Idioma de la muestra" data-i18n-aria="listen.langAria">
+              <button type="button" data-lang="es" aria-pressed="true" data-i18n="listen.langEs">Español</button>
+              <button type="button" data-lang="en" aria-pressed="false" data-i18n="listen.langEn">Inglés</button>
             </div>
           </div>
         </div>
 
-        <div class="wave" id="wave" role="slider" tabindex="0" aria-label="Position in the song" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><canvas></canvas></div>
+        <div class="wave" id="wave" role="slider" tabindex="0" aria-label="Posición en la canción" data-i18n-aria="listen.seekAria" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><canvas></canvas></div>
 
         <div class="controls">
-          <button class="round sm" type="button" id="prev" aria-label="Previous song"><svg class="fill" aria-hidden="true"><use href="#i-prev"/></svg></button>
-          <button class="round" type="button" data-toggle-play aria-label="Play or pause"><svg class="fill" aria-hidden="true"><use href="#i-play" data-play-icon/></svg></button>
-          <button class="round sm" type="button" id="next" aria-label="Next song"><svg class="fill" aria-hidden="true"><use href="#i-next"/></svg></button>
+          <button class="round sm" type="button" id="prev" aria-label="Canción anterior" data-i18n-aria="listen.prevAria"><svg class="fill" aria-hidden="true"><use href="#i-prev"/></svg></button>
+          <button class="round" type="button" data-toggle-play aria-label="Reproducir o pausar" data-i18n-aria="listen.playAria"><svg class="fill" aria-hidden="true"><use href="#i-play" data-play-icon/></svg></button>
+          <button class="round sm" type="button" id="next" aria-label="Siguiente canción" data-i18n-aria="listen.nextAria"><svg class="fill" aria-hidden="true"><use href="#i-next"/></svg></button>
           <span class="time"><span data-now-time>0:00</span> / <span id="tDur">0:00</span></span>
-          <button class="btn btn-sm btn-navy like-this" type="button" id="likeThis">I want one like this <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <button class="btn btn-sm btn-navy like-this" type="button" id="likeThis"><span data-i18n="listen.likeThis">Quiero una así</span> <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
         </div>
 
-        <div class="lyrics" aria-label="Lyrics">
-          <p class="lyrics-label">The words</p>
+        <div class="lyrics" aria-label="Letra" data-i18n-aria="listen.lyricsAria">
+          <p class="lyrics-label" data-i18n="listen.words">La letra</p>
           <div class="lyrics-window"><div class="lyrics-roll" id="lyricsRoll"></div></div>
         </div>
       </div>
@@ -154,46 +163,46 @@
 <section class="band band-paper" id="occasions">
   <div class="wrap">
     <header class="head rise">
-      <p class="eyebrow">For every reason to celebrate</p>
-      <h2>What’s the <em>occasion?</em></h2>
-      <p>A big milestone or an ordinary Tuesday. Pick one and start their song.</p>
+      <p class="eyebrow" data-i18n="occ.eyebrow">Para cada motivo para celebrar</p>
+      <h2 data-i18n-html="occ.h2">¿Cuál es la <em>ocasión?</em></h2>
+      <p data-i18n="occ.sub">Un gran hito o un martes cualquiera. Elige una y empieza su canción.</p>
     </header>
 
     <div class="occasions">
-      <button class="occ rise" type="button" data-order data-occasion="Birthday">
+      <button class="occ rise" type="button" data-order data-occasion="Birthday" data-occ-idx="0">
         <img src="media/img/birthday.webp" width="1100" height="825" loading="lazy" alt="">
-        <span class="occ-text"><b>Birthdays</b><span>Their name in the chorus, on their day.</span></span>
+        <span class="occ-text"><b data-i18n="occ.bday.t">Cumpleaños</b><span data-i18n="occ.bday.d">Su nombre en el estribillo, en su gran día.</span></span>
         <span class="occ-go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
       </button>
-      <button class="occ rise" type="button" data-order data-occasion="Anniversary">
+      <button class="occ rise" type="button" data-order data-occasion="Anniversary" data-occ-idx="1">
         <img src="media/img/love.webp" width="1100" height="825" loading="lazy" alt="">
-        <span class="occ-text"><b>Love &amp; anniversaries</b><span>How you met, told back to them.</span></span>
+        <span class="occ-text"><b data-i18n="occ.love.t">Amor y aniversarios</b><span data-i18n="occ.love.d">Cómo os conocisteis, contado en música.</span></span>
         <span class="occ-go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
       </button>
-      <button class="occ rise" type="button" data-order data-occasion="Wedding">
+      <button class="occ rise" type="button" data-order data-occasion="Wedding" data-occ-idx="3">
         <img src="media/img/wedding.webp" width="1100" height="825" loading="lazy" alt="">
-        <span class="occ-text"><b>Weddings</b><span>A first dance nobody else has.</span></span>
+        <span class="occ-text"><b data-i18n="occ.wed.t">Bodas</b><span data-i18n="occ.wed.d">Un primer baile que nadie más tiene.</span></span>
         <span class="occ-go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
       </button>
-      <button class="occ rise" type="button" data-order data-occasion="For Dad">
+      <button class="occ rise" type="button" data-order data-occasion="For Dad" data-occ-idx="6">
         <img src="media/img/dad.webp" width="1100" height="825" loading="lazy" alt="">
-        <span class="occ-text"><b>Mom, Dad &amp; family</b><span>Thank you, for everything.</span></span>
+        <span class="occ-text"><b data-i18n="occ.fam.t">Mamá, papá y familia</b><span data-i18n="occ.fam.d">Gracias, por todo.</span></span>
         <span class="occ-go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
       </button>
-      <button class="occ rise" type="button" data-order data-occasion="Friendship">
+      <button class="occ rise" type="button" data-order data-occasion="Friendship" data-occ-idx="7">
         <img src="media/img/friends.webp" width="1100" height="825" loading="lazy" alt="">
-        <span class="occ-text"><b>Friendship</b><span>The inside jokes, set to music.</span></span>
+        <span class="occ-text"><b data-i18n="occ.fri.t">Amistad</b><span data-i18n="occ.fri.d">Vuestras bromas internas, hechas canción.</span></span>
         <span class="occ-go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
       </button>
-      <button class="occ rise" type="button" data-order data-occasion="Just because">
+      <button class="occ rise" type="button" data-order data-occasion="Just because" data-occ-idx="16">
         <img src="media/img/justbecause.webp" width="1100" height="825" loading="lazy" alt="">
-        <span class="occ-text"><b>Just because</b><span>No reason needed.</span></span>
+        <span class="occ-text"><b data-i18n="occ.just.t">Porque sí</b><span data-i18n="occ.just.d">Sin necesitar excusa.</span></span>
         <span class="occ-go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
       </button>
     </div>
 
     <div class="more rise">
-      <span class="more-label">More reasons</span>
+      <span class="more-label" data-i18n="occ.more">Más motivos</span>
       <div class="more-chips" id="moreChips"></div>
     </div>
   </div>
@@ -208,7 +217,7 @@
     <i class="cf bar" style="--x:12%;--y:78%;--c:var(--orange);--d:36px;--r:32deg"></i>
   </div>
   <div class="wrap">
-    <p class="big-quote rise">Flowers fade. Chocolates disappear. A song that sounds like <em>your story?</em> That’s the one they keep.</p>
+    <p class="big-quote rise" data-i18n-html="stmt">Las flores se marchitan. Los bombones se acaban. ¿Una canción que suena a <em>vuestra historia?</em> Esa se guarda para siempre.</p>
   </div>
 </section>
 
@@ -217,19 +226,19 @@
   <div class="wrap how-grid">
     <div>
       <header class="head head-left rise">
-        <p class="eyebrow">How it works</p>
-        <h2>From your heart to their <em>headphones.</em></h2>
+        <p class="eyebrow" data-i18n="how.eyebrow">Cómo funciona</p>
+        <h2 data-i18n-html="how.h2">De tu corazón a sus <em>auriculares.</em></h2>
       </header>
       <ol class="steps">
-        <li class="step rise"><span class="num">1</span><div><h3>Tell us about them</h3><p>Their name, the occasion, and a memory or two. The little details are what make it theirs.</p></div></li>
-        <li class="step rise"><span class="num">2</span><div><h3>Pick the feeling</h3><p>Choose the sound, the mood and the language, or let us surprise you.</p></div></li>
-        <li class="step rise"><span class="num">3</span><div><h3>Hear it, then give it</h3><p>We send you the song. If a name or a line isn’t right, ask for a change. Then press play for them.</p></div></li>
+        <li class="step rise"><span class="num">1</span><div><h3 data-i18n="how.s1t">Cuéntanos sobre esa persona</h3><p data-i18n="how.s1d">Su nombre, la ocasión y uno o dos recuerdos. Los pequeños detalles son lo que la hacen suya.</p></div></li>
+        <li class="step rise"><span class="num">2</span><div><h3 data-i18n="how.s2t">Elige el estilo</h3><p data-i18n="how.s2d">Escoge el sonido, el ambiente y el idioma, o deja que te sorprendamos.</p></div></li>
+        <li class="step rise"><span class="num">3</span><div><h3 data-i18n="how.s3t">Escúchala y regálala</h3><p data-i18n="how.s3d">Te enviamos la canción. Si un nombre o una frase no encaja, pídenos cambios. Luego dale al play para sorprenderle.</p></div></li>
       </ol>
-      <button class="btn rise" type="button" data-order>Start their song <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <button class="btn rise" type="button" data-order><span data-i18n="how.cta">Empezar su canción</span> <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
     </div>
     <div class="how-art rise">
-      <div class="tilt-frame"><img src="media/img/story.webp" width="1024" height="1024" loading="lazy" alt="Cut-paper illustration of a notebook, a pencil, snapshots, coffee and headphones on a desk."></div>
-      <p class="sticker-note"><svg aria-hidden="true"><use href="#i-note"/></svg> One story.<br><b>One song.</b></p>
+      <div class="tilt-frame"><img src="media/img/story.webp" width="1024" height="1024" loading="lazy" alt="Ilustración en papel recortado de una libreta, un lápiz, fotos instantáneas, café y auriculares sobre una mesa." data-i18n-alt="how.alt"></div>
+      <p class="sticker-note"><svg aria-hidden="true"><use href="#i-note"/></svg> <span data-i18n-html="how.note">Una historia.<br><b>Una canción.</b></span></p>
     </div>
   </div>
 </section>
@@ -238,18 +247,18 @@
 <section class="band band-sky" id="gift">
   <div class="wrap gift-grid">
     <div class="gift-art rise">
-      <div class="tilt-frame left"><img src="media/img/gift.webp" width="1100" height="825" loading="lazy" alt="Cut-paper illustration of hands holding a phone with a play button, next to an envelope with a ribbon."></div>
+      <div class="tilt-frame left"><img src="media/img/gift.webp" width="1100" height="825" loading="lazy" alt="Ilustración en papel recortado de unas manos sosteniendo un móvil con botón de play, junto a un sobre con lazo." data-i18n-alt="gift.alt"></div>
     </div>
     <div>
       <header class="head head-left rise">
-        <p class="eyebrow">What they get</p>
-        <h2>Not just a song. <em>A whole gift.</em></h2>
-        <p>The song is the heart of it. The rest is how it arrives.</p>
+        <p class="eyebrow" data-i18n="gift.eyebrow">Lo que recibe</p>
+        <h2 data-i18n-html="gift.h2">No es solo una canción. <em>Es todo un regalo.</em></h2>
+        <p data-i18n="gift.sub">La canción es el corazón. El resto es cómo llega.</p>
       </header>
       <ul class="gift-list">
-        <li class="rise"><span class="ico"><svg aria-hidden="true"><use href="#i-note"/></svg></span><div><b>A finished song</b><p>Written about them and fully produced, as an MP3 they can keep.</p></div></li>
-        <li class="rise"><span class="ico"><svg aria-hidden="true"><use href="#i-star"/></svg></span><div><b>The words, to keep</b><p>A lyric sheet with every line, and a lyric video in Signature and Deluxe.</p></div></li>
-        <li class="rise"><span class="ico"><svg aria-hidden="true"><use href="#i-mail"/></svg></span><div><b>A way to give it</b><p>A private link in every package. Signature adds a gift page with your note and a printable QR card.</p></div></li>
+        <li class="rise"><span class="ico"><svg aria-hidden="true"><use href="#i-note"/></svg></span><div><b data-i18n="gift.l1t">Una canción terminada</b><p data-i18n="gift.l1d">Escrita sobre esa persona y producida al completo, en MP3 para guardar para siempre.</p></div></li>
+        <li class="rise"><span class="ico"><svg aria-hidden="true"><use href="#i-star"/></svg></span><div><b data-i18n="gift.l2t">La letra, para conservar</b><p data-i18n="gift.l2d">Hoja con toda la letra, y vídeo con letra en Signature y Deluxe.</p></div></li>
+        <li class="rise"><span class="ico"><svg aria-hidden="true"><use href="#i-mail"/></svg></span><div><b data-i18n="gift.l3t">Una forma especial de entregarla</b><p data-i18n="gift.l3d">Enlace privado en cada paquete. Signature añade una página de regalo con tu dedicatoria y una tarjeta QR imprimible.</p></div></li>
       </ul>
     </div>
   </div>
@@ -259,14 +268,14 @@
 <section class="band band-navy" id="pricing">
   <div class="wrap">
     <header class="head rise">
-      <p class="eyebrow">Pricing</p>
-      <h2>Pick how you’d like to <em>give it.</em></h2>
-      <p>One price per song. No subscription.</p>
+      <p class="eyebrow" data-i18n="price.eyebrow">Precios</p>
+      <h2 data-i18n-html="price.h2">Elige cómo quieres <em>regalarla.</em></h2>
+      <p data-i18n="price.sub">Un solo pago por canción. Sin suscripción.</p>
     </header>
     <div class="prices" id="prices"></div>
     <div class="specials" id="specials"></div>
     <div class="addons rise">
-      <p class="addons-label">Add to any package</p>
+      <p class="addons-label" data-i18n="price.addons">Añade a cualquier paquete</p>
       <ul id="addonList"></ul>
     </div>
   </div>
@@ -276,19 +285,19 @@
 <section class="band band-paper" id="faq">
   <div class="wrap faq-grid">
     <header class="head head-left rise">
-      <p class="eyebrow">Good to know</p>
-      <h2>A few <em>questions.</em></h2>
-      <p>What people ask before they make one.</p>
-      <button class="btn" type="button" data-order>Start their song <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <p class="eyebrow" data-i18n="faq.eyebrow">Bueno saberlo</p>
+      <h2 data-i18n-html="faq.h2">Algunas <em>preguntas.</em></h2>
+      <p data-i18n="faq.sub">Lo que suele preguntar la gente antes de encargar la suya.</p>
+      <button class="btn" type="button" data-order><span data-i18n="faq.cta">Empezar su canción</span> <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
     </header>
     <div class="faq rise">
-      <details><summary>Do I have to write the lyrics?<span aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary><p>No. You give us names, moments and what you want to say. We write the lyrics from that.</p></details>
-      <details><summary>Is the song made with AI?<span aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary><p>Yes. We use AI music tools to turn your story into lyrics and a full production. You hear the result and can ask for changes before you give it.</p></details>
-      <details><summary>Can I choose the sound and the language?<span aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary><p>Yes. Pick a style in the order form, or tell us an artist or mood you have in mind. Tell us the language too. The samples above are in English and Spanish.</p></details>
-      <details><summary>What if a name or a line is wrong?<span aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary><p>Every package includes rounds of changes: one in Essential, two in Signature, three in Deluxe.</p></details>
-      <details><summary>How do I get the song?<span aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary><p>We send it to you by reply to your order, with everything else in your package. You decide when and how they hear it.</p></details>
-      <details><summary>How do I pay?<span aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary><p>Nothing is charged on this page. After you send your order we reply with the total and how to pay, and we start once that’s done.</p></details>
-      <details><summary>Can I use the song for my business?<span aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary><p>Gift songs are for personal use: playing, sharing and posting them as a gift. For ads, shops and podcasts, choose the Business jingle, which comes with a written license.</p></details>
+      <details><summary><span data-i18n="faq.q1">¿Tengo que escribir yo la letra?</span><span aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary><p data-i18n="faq.a1">No. Tú nos das los nombres, los recuerdos y lo que quieres transmitir. Nosotros escribimos la letra a partir de eso.</p></details>
+      <details><summary><span data-i18n="faq.q2">¿La canción se crea con IA?</span><span aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary><p data-i18n="faq.a2">Sí. Usamos herramientas musicales de IA para transformar tu historia en letra y producción completa. Escuchas el resultado y puedes pedir cambios antes de regalarla.</p></details>
+      <details><summary><span data-i18n="faq.q3">¿Puedo elegir el estilo musical y el idioma?</span><span aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary><p data-i18n="faq.a3">Sí. Elige un estilo en el formulario o dinos un artista o ambiente que tengas en mente. Indícanos también el idioma en el que quieres que se cante.</p></details>
+      <details><summary><span data-i18n="faq.q4">¿Qué pasa si un nombre o una frase no está bien?</span><span aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary><p data-i18n="faq.a4">Cada paquete incluye rondas de cambios: una en Essential, dos en Signature y tres en Deluxe.</p></details>
+      <details><summary><span data-i18n="faq.q5">¿Cómo recibo la canción?</span><span aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary><p data-i18n="faq.a5">Te la enviamos respondiendo a tu pedido, junto con todo lo incluido en tu paquete. Tú decides cuándo y cómo se la pones.</p></details>
+      <details><summary><span data-i18n="faq.q6">¿Cómo se paga?</span><span aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary><p data-i18n="faq.a6">En esta página no se cobra nada. Tras enviar tu pedido te respondemos con el total y la forma de pago, y empezamos en cuanto esté confirmado.</p></details>
+      <details><summary><span data-i18n="faq.q7">¿Puedo usar la canción para mi negocio?</span><span aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary><p data-i18n="faq.a7">Las canciones de regalo son para uso personal: escucharlas, compartirlas y publicarlas como obsequio. Para anuncios, tiendas o podcasts, elige el Jingle para negocio, que incluye licencia por escrito.</p></details>
     </div>
   </div>
 </section>
@@ -303,9 +312,9 @@
     <i class="cf bar" style="--x:76%;--y:88%;--c:var(--navy);--d:30px;--r:-36deg"></i>
   </div>
   <div class="wrap">
-    <h2 class="rise">They’ll forget the wrapping.<br>Not the song.</h2>
-    <p class="rise">Give them something that could only be theirs.</p>
-    <button class="btn btn-lg btn-navy rise" type="button" data-order>Make a song for someone <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    <h2 class="rise" data-i18n-html="close.h2">Olvidarán el envoltorio.<br>No la canción.</h2>
+    <p class="rise" data-i18n="close.sub">Regálales algo que solo podría ser suyo.</p>
+    <button class="btn btn-lg btn-navy rise" type="button" data-order><span data-i18n="close.cta">Crear una canción para alguien</span> <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
   </div>
 </section>
 
@@ -313,80 +322,81 @@
 
 <footer class="footer">
   <div class="wrap footer-row">
-    <a class="logo" href="#top" aria-label="Back to top">
+    <a class="logo" href="#top" aria-label="Volver arriba" data-i18n-aria="foot.topAria">
       <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-note"/></svg></span>
       <span data-brand>Canciones Infinitas</span>
     </a>
-    <nav aria-label="Footer"><a href="#listen">Listen</a><a href="#occasions">Occasions</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a></nav>
-    <span class="copy">© <span id="year">2026</span> <span data-brand>Canciones Infinitas</span></span>
+    <nav aria-label="Pie de página" data-i18n-aria="foot.navAria"><a href="#listen" data-i18n="nav.listen">Escuchar</a><a href="#occasions" data-i18n="nav.occasions">Ocasiones</a><a href="#pricing" data-i18n="nav.pricing">Precios</a><a href="#faq" data-i18n="nav.faq">Preguntas</a></nav>
+    <span class="copy"><span id="footCopy">© 2026</span> <span data-brand>Canciones Infinitas</span></span>
   </div>
 </footer>
 
-<button class="now-pill" id="nowPill" type="button" data-toggle-play aria-label="Play or pause the song">
+<button class="now-pill" id="nowPill" type="button" data-toggle-play aria-label="Reproducir o pausar la canción" data-i18n-aria="pill.aria">
   <svg class="fill" aria-hidden="true"><use href="#i-play" data-play-icon/></svg>
-  <span data-now-title>Happy Birthday, Sofia</span>
+  <span data-now-title>Feliz cumpleaños, Sofía</span>
 </button>
 
 <!-- ============================================================ ORDER FORM -->
 <dialog class="order" id="order" aria-labelledby="orderTitle">
-  <button class="order-close" type="button" id="orderClose" aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+  <button class="order-close" type="button" id="orderClose" aria-label="Cerrar" data-i18n-aria="order.closeAria"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
 
   <form id="orderForm" novalidate>
     <header class="order-head">
-      <p class="eyebrow">Start here</p>
-      <h2 id="orderTitle">Let’s make it personal.</h2>
-      <p>Four quick things about them. Nothing is charged on this page.</p>
+      <p class="eyebrow" data-i18n="order.eyebrow">Empieza aquí</p>
+      <h2 id="orderTitle" data-i18n="order.title">Hagámosla personal.</h2>
+      <p data-i18n="order.sub">Cuatro datos rápidos sobre esa persona. No se cobra nada en esta página.</p>
     </header>
 
     <div class="field-row">
-      <label class="field">Who is the song for? <input id="fRecipient" name="recipient" required maxlength="80" placeholder="e.g. Maya, my wife" autocomplete="off"></label>
-      <label class="field">What’s the occasion? <select id="fOccasion" name="occasion"></select></label>
+      <label class="field"><span data-i18n="order.for">¿Para quién es la canción?</span> <input id="fRecipient" name="recipient" required maxlength="80" placeholder="Ej. Marta, mi mujer" data-i18n-ph="order.forPh" autocomplete="off"></label>
+      <label class="field"><span data-i18n="order.occ">¿Cuál es la ocasión?</span> <select id="fOccasion" name="occasion"></select></label>
     </div>
-    <label class="field">Tell us a memory or two
-      <textarea id="fMemory" name="memory" required rows="4" maxlength="900" placeholder="We met over coffee and she laughed so hard she nearly spilled it…"></textarea>
+    <label class="field"><span data-i18n="order.mem">Cuéntanos uno o dos recuerdos</span>
+      <textarea id="fMemory" name="memory" required rows="4" maxlength="900" placeholder="Nos conocimos tomando un café y se rio tanto que casi lo derrama…" data-i18n-ph="order.memPh"></textarea>
     </label>
     <div class="field-row">
-      <label class="field">Sound <select id="fSound" name="sound"></select></label>
-      <label class="field">Language <input id="fLanguage" name="language" list="langOptions" value="English" maxlength="40"></label>
-      <datalist id="langOptions"><option value="English"><option value="Spanish"><option value="English and Spanish"><option value="French"><option value="Portuguese"></datalist>
+      <label class="field"><span data-i18n="order.sound">Estilo musical</span> <select id="fSound" name="sound"></select></label>
+      <label class="field"><span data-i18n="order.lang">Idioma de la canción</span> <input id="fLanguage" name="language" list="langOptions" value="Español" maxlength="40"></label>
+      <datalist id="langOptions"></datalist>
     </div>
 
     <fieldset class="choices">
-      <legend>Package</legend>
+      <legend data-i18n="order.pkg">Paquete</legend>
       <div class="pkg-choices" id="pkgChoices"></div>
     </fieldset>
     <fieldset class="choices" id="addonField">
-      <legend>Add-ons <span>optional</span></legend>
+      <legend data-i18n-html="order.addonsHtml">Extras <span>opcional</span></legend>
       <div class="addon-choices" id="addonChoices"></div>
     </fieldset>
 
-    <label class="field">Your name <input id="fBuyer" name="buyer" required maxlength="80" autocomplete="name"></label>
+    <label class="field"><span data-i18n="order.buyer">Tu nombre</span> <input id="fBuyer" name="buyer" required maxlength="80" autocomplete="name"></label>
 
     <div class="order-foot">
-      <p class="total"><span>Total</span><b id="orderTotal">$39</b></p>
-      <button class="btn" type="submit">Review my order <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <p class="total"><span data-i18n="order.total">Total</span><b id="orderTotal">$39</b></p>
+      <button class="btn" type="submit"><span data-i18n="order.submit">Revisar mi pedido</span> <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
     </div>
     <p class="form-error" id="formError" role="alert" hidden></p>
   </form>
 
   <div class="order-done" id="orderDone" hidden>
     <header class="order-head">
-      <p class="eyebrow">Almost there</p>
-      <h2 tabindex="-1" id="doneTitle">Your order is ready to send.</h2>
-      <p id="doneLead">Send it to us and we’ll reply with the total and how to pay.</p>
+      <p class="eyebrow" data-i18n="done.eyebrow">Ya casi está</p>
+      <h2 tabindex="-1" id="doneTitle" data-i18n="done.title">Tu pedido está listo para enviar.</h2>
+      <p id="doneLead">Envíanoslo y te responderemos con el total y cómo realizar el pago.</p>
     </header>
     <pre id="orderText"></pre>
     <div class="send">
-      <a class="btn" id="sendMail" href="#"><svg aria-hidden="true"><use href="#i-mail"/></svg> Send by email</a>
-      <a class="btn btn-navy" id="sendWa" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-chat"/></svg> Send on WhatsApp</a>
-      <button class="btn btn-ghost-dark" type="button" id="copyOrder"><svg aria-hidden="true"><use href="#i-copy"/></svg> Copy</button>
+      <a class="btn" id="sendMail" href="#"><svg aria-hidden="true"><use href="#i-mail"/></svg> <span data-i18n="done.mail">Enviar por correo</span></a>
+      <a class="btn btn-navy" id="sendWa" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-chat"/></svg> <span data-i18n="done.wa">Enviar por WhatsApp</span></a>
+      <button class="btn btn-ghost-dark" type="button" id="copyOrder"><svg aria-hidden="true"><use href="#i-copy"/></svg> <span data-i18n="done.copy">Copiar</span></button>
     </div>
     <p class="send-note" id="sendNote" role="status"></p>
-    <button class="link" type="button" id="editOrder">Change something</button>
+    <button class="link" type="button" id="editOrder" data-i18n="done.edit">Cambiar algo</button>
   </div>
 </dialog>
 
 <script src="config.js"></script>
+<script src="i18n.js"></script>
 <script src="songs.js"></script>
 <script src="script.js"></script>
 </body>
