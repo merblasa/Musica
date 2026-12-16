@@ -378,8 +378,8 @@ h1 { font-size: clamp(2.7rem, 6.3vw, 5.2rem); line-height: .97; letter-spacing: 
 .faq details:first-child { border-top: 2.5px solid var(--navy); }
 .faq summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.15rem 0; cursor: pointer; list-style: none; font: 700 1.2rem/1.25 var(--font-display); letter-spacing: -.01em; }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary span { width: 2.1rem; height: 2.1rem; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--sun); border: 2.5px solid var(--navy); transition: rotate .2s ease, background-color .2s ease; }
-.faq details[open] summary span { rotate: 45deg; background: var(--orange); }
+.faq summary > span[aria-hidden] { width: 2.1rem; height: 2.1rem; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--sun); border: 2.5px solid var(--navy); transition: rotate .2s ease, background-color .2s ease; }
+.faq details[open] summary > span[aria-hidden] { rotate: 45deg; background: var(--orange); }
 .faq details p { max-width: 62ch; padding: 0 3rem 1.25rem 0; color: var(--soft); }
 @media (max-width: 900px) { .faq-grid { grid-template-columns: minmax(0, 1fr); } }
 
