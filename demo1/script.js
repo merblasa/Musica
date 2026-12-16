@@ -13,7 +13,12 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const money = (n) => (CFG.currency || '$') + n;
+  const money = (n) => {
+    const cents = Math.round(Number(n) * 100);
+    const whole = cents % 100 === 0;
+    const formatted = whole ? String(cents / 100) : (cents / 100).toFixed(2).replace('.', ',');
+    return formatted + ' ' + (CFG.currency || '€');
+  };
   const clock = (s) => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
   const icon = (id) => `<svg aria-hidden="true"><use href="#i-${id}"/></svg>`;
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -354,25 +359,32 @@
     $('#prices').innerHTML = packages.map((p) => {
       const c = pkgCopy(p);
       const name = c.name || p.name;
+      const note = c.note || p.note || '';
       return `
       <article class="price rise in${p.featured ? ' featured' : ''}">
         ${p.featured ? `<span class="flag">${esc(t('price.pick'))}</span>` : ''}
         <h3>${esc(name)}</h3>
         <p class="tagline">${esc(c.tagline || p.tagline || '')}</p>
         <p class="amount">${p.from ? `<small>${esc(t('price.from'))}</small>` : ''}${esc(money(p.price))}</p>
+        <p class="tax">${esc(t('price.tax'))}</p>
         <ul>${(c.items || p.items || []).map((it) => `<li>${icon('check')}<span>${esc(it)}</span></li>`).join('')}</ul>
+        ${note ? `<p class="pkg-note">${esc(note)}</p>` : ''}
         <button class="btn btn-block${p.featured ? '' : ' btn-navy'}" type="button" data-order data-package="${esc(p.id)}">${esc(t('price.choose', { name }))}</button>
       </article>`;
     }).join('');
 
     $('#specials').innerHTML = specials.map((p) => {
       const c = specCopy(p);
+      const items = c.items || p.items || [];
+      const note = c.note || p.note || '';
       return `
       <article class="special rise in">
         <span class="ico">${icon(p.icon === 'biz' ? 'biz' : 'group')}</span>
         <div>
-          <h3>${esc(c.name || p.name)} <span>${esc(priceLabel(p))}</span></h3>
-          <p>${esc(c.text || p.text || '')}</p>
+          <h3>${esc(c.name || p.name)} <span>${esc(priceLabel(p))}</span> <small>· ${esc(t('price.tax'))}</small></h3>
+          <p>${esc(c.tagline || c.text || p.tagline || p.text || '')}</p>
+          ${items.length ? `<ul class="special-items">${items.map((it) => `<li>${icon('check')}<span>${esc(it)}</span></li>`).join('')}</ul>` : ''}
+          ${note ? `<p class="special-note">${esc(note)}</p>` : ''}
           <button type="button" data-order data-package="${esc(p.id)}">${esc(t('price.start'))} ${icon('arrow')}</button>
         </div>
       </article>`;
@@ -450,7 +462,8 @@
   const orderTotal = () => {
     const plan = chosenPlan();
     if (!plan) return '';
-    return (plan.from ? t('price.from') : '') + money(plan.price + chosenAddons().reduce((sum, a) => sum + a.price, 0));
+    const totalCents = Math.round(Number(plan.price) * 100) + chosenAddons().reduce((sum, a) => sum + Math.round(Number(a.price) * 100), 0);
+    return (plan.from ? t('price.from') : '') + money(totalCents / 100);
   };
 
   function refreshOrder() {
